@@ -1,0 +1,493 @@
+/* ============================================================
+   SmartCareer - Shared LIGHT Professional Theme
+   Font: Poppins (locally hosted via css/fonts.css)
+
+   >>> CHANGE GUIDE (exam ke liye):
+   - THEME COLOUR badalna ho      -> neeche :root ke variables
+   - BACKGROUND badalna ho        -> body { background }
+   - BUTTON ka rang badalna ho    -> --accent / --accent-dark
+   - CARD ka rang badalna ho      -> --surface / --line
+   - DASHBOARD ke stats ke rang   -> .stat-card ke upar wale comments
+   NOTE: Ye theme dark neon se LIGHT professional look me badla gaya hai
+   (warm-stone cards, teal accent, soft shadows) taake project decent lage.
+   ============================================================ */
+
+:root {
+    /* PAGE COLOURS - idr sa change karein
+       CHANGE: white theme ki jagah soft warm-stone (light but not white) palette. */
+    --bg: #e7e2d8;
+    --surface: #f3f0e9;
+    --surface-soft: #e9e5db;
+    --line: #d6d0c4;
+    --text: #2c2a24;
+    --muted: #6b655b;
+
+    /* MAIN ACCENT - button / logo / active nav ka rang */
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --accent-soft: #ccfbf1;
+
+    /* STATUS / STAT COLOURS */
+    --blue: #2563eb;
+    --amber: #b45309;
+    --rose: #be123c;
+    --green: #35704f;
+
+    --font-main: 'Poppins', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* FONT CHANGE: yahan se poora dashboard font badalta hai */
+    font-family: var(--font-main);
+}
+
+html { scroll-behavior: smooth; }
+
+/* BACKGROUND CHANGE: neeche body se page ka background */
+body {
+    background-color: var(--bg);
+    background-image: linear-gradient(180deg, #ede9e0 0%, #e3ded3 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+a { color: var(--accent); transition: color 0.2s ease; }
+a:hover { color: var(--accent-dark); }
+
+::selection { background: #d9e0de; color: #2c2a24; }
+
+/* Scrollbar - light version */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #d8d4cc; }
+::-webkit-scrollbar-thumb { background: #c6c0b4; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a095; }
+
+/* ---------------- Header ---------------- */
+/* HEADER COLOUR CHANGE IDR SA */
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+/* LOGO COLOUR CHANGE IDR SA */
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.logo::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--accent);
+}
+.logo:hover { color: var(--accent-dark); }
+
+.nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav a {
+    color: #4a453f;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    transition: all 0.18s ease;
+}
+.nav a:hover {
+    color: var(--text);
+    background: var(--surface-soft);
+}
+/* ACTIVE NAV COLOUR - idr sa change hoga */
+.nav a.active {
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+}
+
+/* LOGOUT BUTTON COLOUR CHANGE IDR SA */
+.btn-logout {
+    background: #fef2f2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca;
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px !important;
+}
+.btn-logout:hover { background: #fee2e2 !important; color: #991b1b !important; }
+
+/* ---------------- Layout ---------------- */
+.container { max-width: 1180px; margin: 34px auto 64px; padding: 0 20px; }
+
+.page-head { margin-bottom: 24px; }
+.page-head h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--text);
+}
+.page-head p { color: var(--muted); font-size: 14px; margin-top: 5px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+
+/* ---------------- Alerts ---------------- */
+.alert {
+    padding: 13px 17px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid;
+}
+.alert-success { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
+.alert-error { color: #991b1b; background: #fef2f2; border-color: #fecaca; }
+.alert-info { color: #1e40af; background: #eff6ff; border-color: #bfdbfe; }
+
+/* ---------------- Stats ---------------- */
+/* STAT CARD COLOURS: default teal, .green, .amber, .pink - yahan se change karein */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+
+.stat-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); }
+
+.stat-card.green { border-top-color: var(--green); }
+.stat-card.amber { border-top-color: var(--amber); }
+.stat-card.pink { border-top-color: var(--rose); }
+
+.stat-title { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.6px; }
+.stat-value { font-size: 32px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.stat-foot { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+
+/* ---------------- Cards ---------------- */
+/* CARD COLOUR CHANGE IDR SA */
+.card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 26px;
+    border-radius: 14px;
+    margin-bottom: 26px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.card h2 {
+    font-size: 17.5px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.card h2::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--accent);
+}
+.card h2 .sub { font-size: 12.5px; color: var(--muted); font-weight: 500; margin-left: auto; }
+
+/* ---------------- Forms ---------------- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 20px; }
+.form-group { margin-bottom: 12px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    background: #e7e2d8;
+    border: 1px solid #c9c3b7;
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #8a8479; }
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47, 107, 87, 0.14);
+}
+.form-group textarea { resize: vertical; min-height: 92px; }
+.form-group input[type="file"] { padding: 8px; color: var(--muted); }
+.form-group input[type="file"]::file-selector-button {
+    background: var(--accent-soft);
+    border: 1px solid #d4d0c8;
+    color: var(--accent-dark);
+    padding: 7px 13px;
+    border-radius: 7px;
+    margin-right: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+.form-group input[type="file"]::file-selector-button:hover { background: #e4dfda; }
+
+/* MAIN BUTTON COLOUR CHANGE IDR SA */
+.btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 11px 26px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 0.1px;
+    box-shadow: 0 2px 6px rgba(47, 107, 87, 0.2);
+    transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover { background: var(--accent-dark); box-shadow: 0 4px 12px rgba(47, 107, 87, 0.28); }
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-secondary {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid #c9c3b7;
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+.btn-secondary:hover { background: var(--surface-soft); border-color: #c9cdd4; }
+
+.hint { color: #8a8479; font-size: 12px; margin-top: 7px; }
+
+/* ---------------- Tables ---------------- */
+/* TABLE COLOURS CHANGE IDR SA */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    vertical-align: middle;
+}
+th {
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--surface-soft);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+td { color: var(--text); }
+td small { color: var(--muted); display: block; font-size: 12px; margin-top: 2px; }
+tbody tr { transition: background 0.12s ease; }
+tbody tr:hover { background: #e9e3d8; }
+tbody tr:last-child td { border-bottom: none; }
+.empty { text-align: center; color: var(--muted); padding: 30px !important; }
+
+/* ---------------- Badges ---------------- */
+/* STATUS BADGE COLOURS CHANGE IDR SA */
+.badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.badge-active, .badge-shortlisted { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.badge-pending { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.badge-rejected { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.badge-applied { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.badge-closed { background: #e9e6df; color: #4a453f; border-color: #d6d0c4; }
+
+/* ---------------- Action buttons ---------------- */
+/* ACTION BUTTON COLOURS CHANGE IDR SA (delete/ok/warn/view) */
+.btn-action {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    margin: 2px 4px 2px 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+.btn-delete { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.btn-delete:hover { background: #fee2e2; color: #991b1b; }
+.btn-ok { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+.btn-ok:hover { background: #dcfce7; color: #166534; }
+.btn-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.btn-warn:hover { background: #fef3c7; color: #78350f; }
+.btn-view { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.btn-view:hover { background: #dbeafe; color: #1e40af; }
+
+/* ---------------- Job list (seeker) ---------------- */
+/* JOB CARD COLOURS CHANGE IDR SA */
+.jobs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+
+.job-item {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.job-item:hover { border-color: #c9cdd4; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); }
+
+.job-item h3 { font-size: 16px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+.job-item .company { color: var(--accent-dark); font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.job-item .meta { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.job-item .desc { color: #4a453f; font-size: 13px; line-height: 1.6; margin: 10px 0 16px; }
+.job-item .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.salary { color: var(--green); font-weight: 700; font-size: 13px; }
+.status-line { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* REPORT JOB box (seeker dashboard) - rang yahan se change karein */
+.report-box {
+    display: inline-block;
+    margin-top: 10px;
+    width: 100%;
+}
+.job-item > .badge { align-self: flex-start; }
+.report-box summary {
+    display: inline-block;
+    width: fit-content;
+    cursor: pointer;
+    list-style: none;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    user-select: none;
+}
+.report-box summary::-webkit-details-marker { display: none; }
+.report-box summary:hover { background: #fee2e2; }
+.report-box form {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+.report-box input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    background: #e7e2d8;
+    border: 1px solid #c9c3b7;
+    color: var(--text);
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    outline: none;
+    font-family: inherit;
+}
+.report-box input[type="text"]:focus { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1); }
+.report-box button {
+    background: var(--surface);
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+.report-box button:hover { background: #fef2f2; }
+
+/* ---------------- Search / filter ---------------- */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.filter-bar input,
+.filter-bar select {
+    background: #e7e2d8;
+    border: 1px solid #c9c3b7;
+    color: var(--text);
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.filter-bar input { flex: 1; min-width: 220px; }
+.filter-bar input:focus, .filter-bar select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 107, 87, 0.14); }
+.filter-bar input::placeholder { color: #8a8479; }
+
+/* ---------------- Footer ---------------- */
+/* FOOTER COLOUR CHANGE IDR SA */
+.site-footer {
+    margin-top: 10px;
+    padding: 24px 20px 32px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: #8a8479;
+    font-size: 12.5px;
+}
+.site-footer strong { color: var(--accent-dark); }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 800px) {
+    header { padding: 13px 18px; flex-wrap: wrap; gap: 10px; }
+    .nav { gap: 5px; flex-wrap: wrap; }
+    .nav a { padding: 7px 10px; font-size: 12.5px; }
+    .two-col, .form-grid { grid-template-columns: 1fr; }
+    .container { margin-top: 24px; }
+    .page-head h1 { font-size: 23px; }
+    .stat-value { font-size: 28px; }
+    .card { padding: 20px 16px; }
+}

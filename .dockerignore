@@ -1,0 +1,9 @@
+*.rar
+*.docx
+*.pptx
+*.png
+*.drawio
+*.bat
+*.sql
+target
+.git

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Career &amp; Job Portal</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="css/fonts.css" rel="stylesheet">
+<style>
+    /* ============================================================
+       HOME PAGE - LIGHT PROFESSIONAL THEME (CHANGE GUIDE)
+       - FONT: neeche font-family line
+       - BACKGROUND: body background
+       - BUTTON COLOUR: .btn-register / .btn-cyan / .search-container button
+       - HEADING COLOUR: .hero h1
+       CHANGE: dark neon theme hata kar clean warm-stone + teal accent theme lagayi gayi hai.
+       ============================================================ */
+    /* FONT CHANGE IDR SA */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    /* BACKGROUND CHANGE IDR SA */
+    body {
+        color: #2c2a24;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-color: #e7e2d8;
+        background-image:
+            radial-gradient(900px 520px at 8% -10%, rgba(47, 107, 87, 0.08), transparent 60%),
+            radial-gradient(820px 500px at 96% 2%, rgba(58, 107, 158, 0.08), transparent 62%),
+            linear-gradient(180deg, #f3f0e9 0%, #e3ded3 100%);
+        background-attachment: fixed;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    /* HEADER COLOUR CHANGE IDR SA */
+    header {
+        background: #f3f0e9;
+        border-bottom: 1px solid #d6d0c4;
+        padding: 14px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 1px 3px rgba(30, 44, 37, 0.05);
+    }
+    /* LOGO COLOUR CHANGE IDR SA */
+    .logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: #2c2a24;
+        text-decoration: none;
+        letter-spacing: -0.4px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+    }
+    .logo::before {
+        content: '';
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: #0f766e;
+    }
+    .logo:hover { color: #0f766e; }
+    .nav-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .nav-buttons a {
+        text-decoration: none;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13.5px;
+        transition: all 0.18s ease;
+    }
+    /* NAV BUTTON COLOURS CHANGE IDR SA */
+    .btn-login {
+        color: #31463a;
+        background: #f3f0e9;
+        border: 1px solid #c9c3b7;
+    }
+    .btn-login:hover { background: #e9e5db; color: #2c2a24; }
+    .btn-register {
+        color: #ffffff;
+        background: #0f766e;
+        border: 1px solid #0f766e;
+    }
+    .btn-register:hover { background: #115e59; border-color: #115e59; }
+    .btn-cyan {
+        color: #0f766e;
+        background: #ccfbf1;
+        border: 1px solid #c9d3cf;
+    }
+    .btn-cyan:hover { background: #d6d0c4; }
+
+    /* Hero */
+    .hero {
+        padding: 78px 20px 62px;
+        text-align: center;
+    }
+    .hero-badge {
+        display: inline-block;
+        padding: 6px 15px;
+        background: #ccfbf1;
+        color: #0f766e;
+        border-radius: 30px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border: 1px solid #c9d3cf;
+        letter-spacing: 0.3px;
+    }
+    /* HERO HEADING COLOUR CHANGE IDR SA */
+    .hero h1 {
+        font-size: 46px;
+        font-weight: 800;
+        margin-bottom: 14px;
+        letter-spacing: -1.2px;
+        line-height: 1.16;
+        color: #2c2a24;
+    }
+    .hero p {
+        font-size: 16px;
+        color: #6b655b;
+        margin-bottom: 30px;
+        max-width: 620px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.7;
+    }
+    /* SEARCH BAR / BUTTON COLOUR CHANGE IDR SA */
+    .search-container {
+        display: inline-flex;
+        background: #f3f0e9;
+        padding: 7px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(30, 44, 37, 0.07);
+        border: 1px solid #d6d0c4;
+        max-width: 660px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .search-container input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        padding: 11px 16px;
+        font-size: 15px;
+        outline: none;
+        color: #2c2a24;
+        min-width: 0;
+    }
+    .search-container input::placeholder { color: #8a8479; }
+    .search-container button {
+        background: #0f766e;
+        color: white;
+        border: none;
+        padding: 11px 26px;
+        font-weight: 600;
+        font-size: 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.18s;
+    }
+    .search-container button:hover { background: #115e59; }
+
+    /* Main content */
+    .main-wrapper { flex: 1; padding: 26px 20px 36px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .section-title {
+        font-size: 23px;
+        font-weight: 700;
+        color: #2c2a24;
+        margin-bottom: 6px;
+        letter-spacing: -0.4px;
+    }
+    .section-sub { color: #6b655b; font-size: 14px; margin-bottom: 24px; }
+
+    .jobs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 18px;
+    }
+    /* JOB CARD COLOUR CHANGE IDR SA */
+    .job-card {
+        position: relative;
+        background: #f3f0e9;
+        border: 1px solid #d6d0c4;
+        border-top: 3px solid #0f766e;
+        border-radius: 12px;
+        padding: 24px;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .job-card:nth-child(2) { border-top-color: #2563eb; }
+    .job-card:nth-child(3) { border-top-color: #b45309; }
+    .job-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 26px rgba(30, 44, 37, 0.08);
+    }
+    .job-card h3 { font-size: 18px; font-weight: 700; color: #2c2a24; margin-bottom: 6px; }
+    .job-meta { font-size: 13.5px; color: #0f766e; margin-bottom: 5px; font-weight: 600; }
+    .job-loc { font-size: 13px; color: #6b655b; margin-bottom: 18px; }
+    /* APPLY BUTTON COLOUR CHANGE IDR SA */
+    .btn-apply {
+        display: inline-block;
+        background: #e9e5db;
+        color: #0f766e;
+        border: 1px solid #c9c3b7;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.18s;
+    }
+    .btn-apply:hover { background: #0f766e; color: #fff; border-color: #0f766e; }
+
+    /* PORTAL CARDS (Seeker / Employer) - admin card remove kar diya gaya hai */
+    .portals {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+        margin: 6px 0 46px;
+    }
+    .portal {
+        position: relative;
+        background: #f3f0e9;
+        border: 1px solid #d6d0c4;
+        border-radius: 12px;
+        padding: 24px;
+        transition: box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    .portal:hover { box-shadow: 0 10px 26px rgba(30, 44, 37, 0.08); }
+    .portal .p-ico {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        color: #0f766e;
+        background: #ccfbf1;
+        border: 1px solid #c9d3cf;
+    }
+    .portal.employer .p-ico {
+        color: #2563eb;
+        background: #e6e1d8;
+        border-color: #c9d3cf;
+    }
+    .portal h3 { font-size: 17px; font-weight: 700; color: #2c2a24; margin-bottom: 6px; }
+    .portal p { font-size: 13px; color: #6b655b; line-height: 1.65; margin-bottom: 18px; flex: 1; }
+    .portal .portal-link {
+        align-self: flex-start;
+        display: inline-block;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #ffffff;
+        background: #0f766e;
+    }
+    .portal .portal-link:hover { background: #115e59; }
+    .portal.employer .portal-link { background: #2563eb; }
+    .portal.employer .portal-link:hover { background: #2f5578; }
+
+    /* Feature strip */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 48px;
+    }
+    .feature {
+        background: #f3f0e9;
+        border: 1px solid #d6d0c4;
+        border-radius: 12px;
+        padding: 20px;
+        transition: box-shadow 0.2s ease;
+    }
+    .feature:hover { box-shadow: 0 8px 20px rgba(30, 44, 37, 0.07); }
+    .feature .ico {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        font-size: 18px;
+        margin-bottom: 12px;
+        background: #e9e5db;
+        border: 1px solid #d6d0c4;
+    }
+    .feature h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #2c2a24; }
+    .feature p { font-size: 12.5px; color: #6b655b; line-height: 1.65; }
+
+    /* Footer */
+    footer {
+        border-top: 1px solid #d6d0c4;
+        text-align: center;
+        padding: 22px;
+        font-size: 12.5px;
+        color: #8a8479;
+    }
+
+    /* Search empty notice */
+    .no-results {
+        display: none;
+        text-align: center;
+        color: #6b655b;
+        font-size: 14px;
+        padding: 32px 0;
+    }
+    .no-results.show { display: block; }
+
+    @media (max-width: 800px) {
+        header { padding: 13px 18px; flex-wrap: wrap; gap: 10px; }
+        .hero { padding: 56px 18px 46px; }
+        .hero h1 { font-size: 32px; }
+        .hero p { font-size: 15px; }
+        .nav-buttons a { padding: 8px 12px; font-size: 12.5px; }
+        .search-container button { padding: 11px 16px; }
+        .main-wrapper { padding: 22px 16px 30px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <!-- HEADER LINKS CHANGE IDR SA: naya page add karna ho yahan link dalein
+         CHANGE: Admin Dashboard link remove kar diya gaya hai -->
+    <a href="index.html" class="logo">SmartCareer</a>
+    <div class="nav-buttons">
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="register.html" class="btn-register">Register</a>
+        <a href="seeker-dashboard.jsp" class="btn-cyan">Seeker Dashboard</a>
+        <a href="employer-dashboard.jsp" class="btn-login">Employer Dashboard</a>
+    </div>
+</header>
+
+<section class="hero">
+    <!-- HERO TEXT CHANGE IDR SA -->
+    <div class="hero-badge">Next-Gen Job &amp; Career Portal</div>
+    <h1>Find Your Dream Job Today</h1>
+    <p>Explore verified job listings, build a professional resume, upload your CV and track every application — all in one place.</p>
+
+    <div class="search-container">
+        <!-- SEARCH: JS function filterJobs() neeche script me hai -->
+        <input type="text" id="jobSearch" placeholder="Search job title, company or location..." autocomplete="off">
+        <button type="button" onclick="filterJobs()">Search Jobs</button>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 10px; margin-top: 4px; flex-wrap: wrap;">
+        <a href="seeker-dashboard.jsp" class="btn-register" style="padding: 11px 24px; border-radius: 8px; text-decoration: none;">Seeker Dashboard</a>
+        <a href="employer-dashboard.jsp" class="btn-login" style="padding: 11px 24px; border-radius: 8px; text-decoration: none;">Employer Dashboard</a>
+    </div>
+</section>
+
+<div class="main-wrapper">
+    <div class="container">
+
+        <!-- ============================================================
+             PORTAL ACCESS CARDS
+             Naya dashboard/card add karna ho to yahan copy-paste karein.
+             CHANGE: Admin ka card hata diya gaya hai (sirf 2 portals bache hain).
+             ============================================================ -->
+        <h2 class="section-title">Portal Access</h2>
+        <p class="section-sub">Open your dashboard after login — Job Seeker or Employer</p>
+        <div class="portals">
+
+            <div class="portal">
+                <div class="p-ico">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path>
+                    </svg>
+                </div>
+                <h3>Seeker Dashboard</h3>
+                <p>Build your profile, upload your CV, browse jobs, apply and track your application status.</p>
+                <a href="seeker-dashboard.jsp" class="portal-link">Open Seeker Dashboard</a>
+            </div>
+
+            <div class="portal employer">
+                <div class="p-ico">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path>
+                    </svg>
+                </div>
+                <h3>Employer Dashboard</h3>
+                <p>Manage your company profile, post new jobs and shortlist or reject applicants.</p>
+                <a href="employer-dashboard.jsp" class="portal-link">Open Employer Dashboard</a>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">Featured Opportunities</h2>
+        <p class="section-sub">Hand-picked roles from verified employers</p>
+        <!-- FEATURED JOB CARDS: naya job card add karna ho to neeche copy-paste karein -->
+        <div class="jobs-grid" id="jobsGrid">
+
+            <div class="job-card">
+                <h3>Junior Java Developer</h3>
+                <div class="job-meta">Skylabs AI</div>
+                <div class="job-loc">Islamabad</div>
+                <a href="seeker-dashboard.jsp" class="btn-apply">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <h3>Frontend Developer</h3>
+                <div class="job-meta">AppWorks</div>
+                <div class="job-loc">Rawalpindi</div>
+                <a href="seeker-dashboard.jsp" class="btn-apply">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <h3>Digital Marketing Executive</h3>
+                <div class="job-meta">Digital Tech</div>
+                <div class="job-loc">Remote</div>
+                <a href="seeker-dashboard.jsp" class="btn-apply">Apply Now</a>
+            </div>
+
+        </div>
+        <p class="no-results" id="noResults">No jobs match your search. Try another keyword.</p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="ico">&#128188;</div>
+                <h4>Post &amp; Manage Jobs</h4>
+                <p>Employers can post jobs, close or reopen listings and review applicants with one click.</p>
+            </div>
+            <div class="feature">
+                <div class="ico">&#128196;</div>
+                <h4>Resume &amp; CV Upload</h4>
+                <p>Build a professional resume and upload your CV so employers can download it.</p>
+            </div>
+            <div class="feature">
+                <div class="ico">&#128202;</div>
+                <h4>Track Applications</h4>
+                <p>Follow every application from Pending to Shortlisted or Rejected, and withdraw if needed.</p>
+            </div>
+            <div class="feature">
+                <div class="ico">&#127919;</div>
+                <h4>CV Verification &amp; Recommendations</h4>
+                <p>CVs are verified on upload, and jobs are recommended by matching your skills with job requirements.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <!-- FOOTER TEXT / COLOUR CHANGE IDR SA (colour CSS me footer rule se) -->
+    Smart Career Portal &copy; 2026 | Developed by Arham Imran (F-24-BSSE-025)
+</footer>
+
+<script>
+    // LIVE SEARCH - idr sa change hoga (search ka tareeqa)
+    function filterJobs() {
+        var q = document.getElementById('jobSearch').value.trim().toLowerCase();
+        var cards = document.querySelectorAll('#jobsGrid .job-card');
+        var visible = 0;
+        cards.forEach(function (card) {
+            var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+            card.style.display = hit ? '' : 'none';
+            if (hit) visible++;
+        });
+        document.getElementById('noResults').classList.toggle('show', visible === 0);
+    }
+    document.getElementById('jobSearch').addEventListener('keyup', function (e) {
+        if (e.key === 'Enter') filterJobs();
+        else filterJobs();
+    });
+</script>
+
+</body>
+</html>
