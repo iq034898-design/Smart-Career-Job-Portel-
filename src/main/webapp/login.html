@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Career</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link href="css/fonts.css" rel="stylesheet">
+    <style>
+        /* ============================================================
+           LOGIN PAGE - LIGHT PROFESSIONAL THEME (CHANGE GUIDE)
+           - FONT: neeche font-family line
+           - BACKGROUND: body { background-color / background-image }
+           - BUTTON COLOUR: .btn-submit ka background
+           - CARD COLOUR: .card background
+           CHANGE: pehle ye page dark navy tha, ab light white/teal hai.
+           ============================================================ */
+        /* FONT CHANGE IDR SA: font-family (Poppins ki jagah koi bhi font) */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
+        /* BACKGROUND CHANGE IDR SA */
+        body {
+            color: #2c2a24;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background-color: #e7e2d8;
+            background-image:
+                radial-gradient(800px 480px at 10% -10%, rgba(47, 107, 87, 0.10), transparent 60%),
+                radial-gradient(700px 440px at 95% 8%, rgba(29, 78, 216, 0.08), transparent 62%),
+                linear-gradient(180deg, #ede9e0 0%, #e3ded3 100%);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+        .login-container { width: 100%; max-width: 430px; }
+        /* CARD COLOUR CHANGE IDR SA */
+        .card {
+            position: relative;
+            background: #f3f0e9;
+            border: 1px solid #d6d0c4;
+            border-radius: 14px;
+            padding: 36px 32px;
+            box-shadow: 0 10px 30px rgba(30, 44, 37, 0.08);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            border-radius: 14px 14px 0 0;
+            background: #0f766e;
+        }
+        /* LOGO/TITLE COLOUR CHANGE IDR SA */
+        .brand-title {
+            font-size: 25px;
+            font-weight: 800;
+            color: #2c2a24;
+            text-align: center;
+            margin-bottom: 6px;
+            text-decoration: none;
+            display: block;
+            letter-spacing: -0.5px;
+        }
+        .brand-title::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            background: #0f766e;
+            margin-right: 8px;
+        }
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a453f;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .form-group { margin-bottom: 16px; position: relative; }
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            color: #6b655b;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            background: #f3f0e9;
+            border: 1px solid #c9c3b7;
+            border-radius: 8px;
+            color: #2c2a24;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.18s, box-shadow 0.18s;
+        }
+        .form-group input::placeholder { color: #8a8479; }
+        .form-group input:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(47, 107, 87, 0.12);
+        }
+        #password { padding-right: 64px; }
+        .toggle-pass {
+            position: absolute;
+            right: 7px;
+            bottom: 4px;
+            background: transparent;
+            border: none;
+            color: #0f766e;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 10px;
+            border-radius: 6px;
+        }
+        .toggle-pass:hover { background: #ccfbf1; }
+        /* BUTTON COLOUR CHANGE IDR SA */
+        .btn-submit {
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 15px;
+            margin-top: 6px;
+            box-shadow: 0 2px 6px rgba(47, 107, 87, 0.22);
+            transition: background 0.18s, box-shadow 0.18s;
+        }
+        .btn-submit:hover { background: #115e59; box-shadow: 0 5px 14px rgba(47, 107, 87, 0.28); }
+        .back-home { text-align: center; margin-top: 16px; }
+        .back-home a { color: #6b655b; text-decoration: none; font-size: 13px; font-weight: 500; }
+        .back-home a:hover { color: #2c2a24; }
+        .alert {
+            display: none;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 18px;
+            text-align: center;
+            border: 1px solid;
+        }
+        .alert.success { display: block; background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+        .alert.error { display: block; background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .register-link { text-align: center; margin-top: 16px; font-size: 13px; color: #6b655b; }
+        .register-link a { color: #0f766e; font-weight: 600; text-decoration: none; }
+        .register-link a:hover { color: #115e59; }
+        /* DEMO CREDENTIAL BOX */
+        .demo-box {
+            margin-top: 18px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #f3f0e9;
+            border: 1px dashed #d6d0c4;
+            font-size: 11.5px;
+            color: #4a453f;
+            line-height: 1.8;
+            text-align: center;
+        }
+        .demo-box strong { color: #2c2a24; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="card">
+            <a href="index.html" class="brand-title">SmartCareer</a>
+            <h3>Welcome Back</h3>
+
+            <div id="loginAlert" class="alert"></div>
+
+            <form action="LoginServlet" method="POST">
+                <!-- FORM ACTION CHANGE IDR SA (LoginServlet hi rahega) -->
+                <!-- EMAIL-ONLY LOGIN: email ke bagair koi name/username se login nahi ho sakta -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="username"
+                           pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"
+                           title="Enter a valid email, for example: name@gmail.com"
+                           placeholder="Enter your registered email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <button type="button" class="toggle-pass" onclick="togglePassword()">Show</button>
+                </div>
+
+                <button type="submit" class="btn-submit">Login to Dashboard</button>
+            </form>
+
+            <div class="register-link">
+                New here? <a href="register.html">Create an account</a>
+            </div>
+
+            <!-- DEMO CREDENTIALS CHANGE IDR SA
+                 NOTE: Admin demo line hata di gayi hai kyunki admin dashboard remove ho gaya. -->
+            <div class="demo-box">
+                <strong>Demo Seeker:</strong> imran122@gmail.com / 4444<br>
+                <strong>Demo Employer:</strong> employer@gmail.com / 22222
+            </div>
+
+            <div class="back-home">
+                <a href="index.html">&larr; Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SHOW/HIDE PASSWORD - idr sa change hoga (button text etc.)
+        function togglePassword() {
+            var input = document.getElementById('password');
+            var btn = document.querySelector('.toggle-pass');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Show';
+            }
+        }
+
+        (function () {
+            // ERROR / SUCCESS MESSAGES CHANGE IDR SA: neeche har error ka message
+            var params = new URLSearchParams(window.location.search);
+            var alertBox = document.getElementById('loginAlert');
+            var message = null;
+            if (params.get('registered') === '1') {
+                alertBox.className = 'alert success';
+                message = 'Account created successfully. Please login.';
+            } else if (params.get('error') === 'invalid') {
+                alertBox.className = 'alert error';
+                message = 'Invalid email or password. Please try again.';
+            } else if (params.get('error') === 'invalid_email') {
+                alertBox.className = 'alert error';
+                message = 'Please enter a valid email address. Example: name@gmail.com';
+            } else if (params.get('error') === 'missing') {
+                alertBox.className = 'alert error';
+                message = 'Please enter your email and password.';
+            } else if (params.get('error') === 'admin_removed') {
+                // CHANGE: admin dashboard remove hone ke baad ye message dikhta hai
+                alertBox.className = 'alert error';
+                message = 'Admin login is not available. Please login as a Job Seeker or Employer.';
+            } else if (params.get('error') === 'exception') {
+                alertBox.className = 'alert error';
+                message = 'Server error. Please try again.';
+            }
+            if (message) alertBox.textContent = message;
+        })();
+    </script>
+
+</body>
+</html>

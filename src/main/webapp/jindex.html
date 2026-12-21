@@ -1,0 +1,14 @@
+// Search button alert
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let query = document.getElementById('searchInput').value;
+    alert('Searching for: ' + (query ? query : 'All Jobs'));
+});
+
+// Apply button alert
+document.querySelectorAll('.apply-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        let jobName = button.getAttribute('data-job');
+        alert('Please login to apply for: ' + jobName);
+    });
+});
